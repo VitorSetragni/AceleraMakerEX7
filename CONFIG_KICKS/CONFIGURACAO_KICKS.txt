@@ -1,0 +1,20 @@
+Configuracao que precisa existir no KICKS para a transacao funcionar.
+A forma exata de editar depende da instalacao do TK5/KICKS, mas os nomes devem ficar assim:
+
+PCT / Transacao:
+  TRANSID  = CLIE
+  PROGRAM  = CLIPGM
+
+PPT / Programas e mapas:
+  PROGRAM  = CLIPGM
+  MAPSET   = MAPCLI
+
+FCT / Arquivo VSAM:
+  FILE     = CLIENTES
+  DSN      = HERC01.EX7.CLIENTES.KSDS
+  ACESSO   = READ / UPDATE / REWRITE
+
+Resumo:
+  Quando voce digitar CLIE no terminal do KICKS, a PCT deve chamar CLIPGM.
+  O programa CLIPGM usa MAPCLI/TELCLI para desenhar a tela.
+  O arquivo logico CLIENTES deve apontar para o KSDS HERC01.EX7.CLIENTES.KSDS.
